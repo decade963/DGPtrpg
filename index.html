@@ -397,7 +397,7 @@ function toggleUp(i,b,on){
 }
 function pairDone(){let a=Array.from(document.querySelectorAll('.pair input:checked'),e=>e.value);if(a.length!==2)return $('warn').textContent='请勾选两项属性';pending.push('@'+a.join(''));closePop()}
 function confirmUp(){if(L>=10||spent()!==2)return;snap();c.ups.push(pending);pending=[];log('升至 '+(L+1)+' 级')}
-function growth(){return '<article>'+head('升级','ADVANCEMENT')+'<p>每级勾选两项。实心圆表示本位阶已提升的属性。</p><div id=tree>'+tree()+'</div></article>'}
+function growth(){return '<article>'+head('升级','ADVANCEMENT')+'<p>每级勾选两项。</p><div id=tree>'+tree()+'</div></article>'}
 
 
 
