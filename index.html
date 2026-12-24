@@ -17,12 +17,12 @@
 @media(max-width:850px){.tiers{grid-template-columns:1fr}}
 #roller{position:fixed;right:14px;bottom:14px;max-height:none;z-index:2;background:#f6f5ef;border:1px solid var(--ink);padding:0;margin:0;max-width:calc(100vw - 28px)}#roller summary{background:var(--ink);color:white;padding:8px 14px;font-size:14px;text-align:right}#total{margin-left:8px}#historyList{width:min(330px,86vw);padding:0 14px;max-height:36vh;overflow:auto}
 @media(max-width:580px){header .row button{padding:6px;font-size:13px}}
-.hero{min-height:116px}.hero #avatar{position:static;width:116px;height:116px;flex:none;align-self:center;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #86877b;background:#fffdf8;color:#67685d;font-size:14px}
-#avatar img{width:100%;height:100%;object-fit:cover}#avatar b{font-size:28px;font-weight:400}#clearFace{position:absolute;right:2px;top:13px;padding:0;width:24px;line-height:22px;background:#fff;color:#222}
+.hero{min-height:116px}.faceBox{position:relative;width:116px;height:116px;flex:none;align-self:center}.hero #avatar{width:100%;height:100%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #86877b;background:#fffdf8;color:#67685d;font-size:14px}
+#avatar img{width:100%;height:100%;object-fit:cover}#avatar b{font-size:28px;font-weight:400}#clearFace{position:absolute;right:2px;top:2px;padding:0;width:24px;line-height:22px;background:#fff;color:#222;display:none}#avatar:hover~#clearFace:not([hidden]),#clearFace:hover:not([hidden]){display:block}
 .attributes i{display:block;border:0;border-radius:100%;background:#fff}.attributes i.marked{background:#000;border:2px solid #fff}
 .stats,.meter{max-width:760px;margin:12px auto}.stats input{display:block;margin:auto;text-align:center;padding:0;appearance:textfield}.stats small{letter-spacing:0}
 .meter{display:grid}.meter i{margin:0;text-align:center;white-space:nowrap}.boxes{display:grid;grid-template-columns:repeat(12,1fr);align-items:center}.meter button{width:100%}.meter .box{width:100%;border:1.5px solid var(--ink)}.meter .box:disabled{background:none;border:1.5px dashed #73756f;opacity:.78}.meter .box.fill{border-color:#000}
-@media(max-width:700px){.hero{min-height:110px}.hero #avatar{width:88px;height:88px}.intro textarea{font-size:12px}.hero small{font-size:11px}}
+@media(max-width:700px){.hero{min-height:110px}.faceBox{width:88px;height:88px}.intro textarea{font-size:12px}.hero small{font-size:11px}}
 #upload{display:none}.meter .box:hover:not(:disabled){background:var(--ink)}
 @media(max-width:700px){#roller summary{padding:5px 8px;font-size:12px}#roller{right:4px;bottom:4px}body{scroll-padding-bottom:50px}.hero #level{font-size:13px}}
 footer{margin-top:12px}
@@ -64,7 +64,7 @@ dialog[open]:has(#booktext)>article>input{position:sticky;top:0;z-index:1;backgr
 #body:has(.attributes) .pageCol>article.profile{padding-top:6px;padding-bottom:2px}#body:has(.attributes) .pageCol>article.profile+article.profile{border-top:0;padding-top:7px}#body:has(.attributes) .pageCol>article.profile>label{display:flex;flex-direction:column;flex:1 1 0;margin:0}#body:has(.attributes) .pageCol>article.profile{flex:1}#body:has(.attributes) .pageCol>article:first-child{flex:0 0 auto}#body:has(.attributes) .pageCol>article:first-child:has(.stats){padding-bottom:7.0625px}
 #body:has(.attributes) .pageCol>article:not(.profile)>label:has(textarea){display:flex;flex-direction:column;flex:1;min-height:0}
 #body:has(.attributes) .pageCol textarea{flex:1;height:auto;min-height:82px}
-@media(max-width:700px){.hero{flex-wrap:wrap}.heroText{flex:1 0 100%;min-height:80px}.intro{width:auto;flex:1;min-width:0;height:100px}.intro textarea{min-height:0}.hero #avatar{align-self:center}}
+@media(max-width:700px){.hero{flex-wrap:wrap}.heroText{flex:1 0 100%;min-height:80px}.intro{width:auto;flex:1;min-width:0;height:100px}.intro textarea{min-height:0}}
 .diceBox{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(6,1fr);gap:0 12px;flex:1;min-height:0;container-type:size;background:#fffdf8;margin-bottom:-13px}
 .diceHead{font-size:clamp(12px,min(6.5cqh,3.5cqw),20px);background:var(--ink);color:white;text-align:center;font-weight:bold;padding:2px 0;margin-bottom:2px}
 .diceHead:nth-child(2),.diceRow:nth-child(2n)>i{color:#c9a227}
@@ -74,9 +74,9 @@ dialog[open]:has(#booktext)>article>input{position:sticky;top:0;z-index:1;backgr
 @media(max-width:700px){.diceBox{gap:0 6px}}
 </style>
 <header><div class=row><b>DGP</b><small> / DREAM GRAND PRIX</small></div><div class=row><button onclick="files()">角色库 / 导出</button><button onclick="rules()">规则书</button><button class=solid onclick="port()">匕首港 ↗</button></div></header>
-<div class=hero><div class=heroText><small>梦想大奖赛 / 角色卡</small><input aria-label="角色名" maxlength=45 placeholder="未命名玩家" id=player oninput="c.name=this.value;save()"><div id=level></div></div><div class=intro><div class=lab>角色介绍</div><textarea id=intro maxlength=12000 placeholder="性格、背景、羁绊……" oninput="c.story=this.value;save()"></textarea></div>
-<button id=avatar onclick="$('upload').click()" title="选择浏览器支持的图片"></button><input hidden type=file id=upload accept="image/*" onchange="loadFace(this.files[0])"><button hidden id=clearFace title="移除头像" onclick="snap();delete c.photo;log('移除头像')">×</button></div>
-<nav id=tabs></nav><main><section id=body></section><aside id=roller><details><summary>操作记录<span id=total></span></summary><div id=historyList></div><button onclick="clearLog()">清空记录</button></details></aside></main><footer><button onclick="undo()">撤销上次操作</button></footer><dialog id=modal></dialog><div id=notice></div>
+<div class=hero><div class=heroText><small>梦想大奖赛　 /　角色卡</small><input aria-label="角色名" maxlength=45 placeholder="未命名玩家" id=player oninput="c.name=this.value;save()"><div id=level></div></div><div class=intro><div class=lab>角色介绍</div><textarea id=intro maxlength=12000 placeholder="性格、背景、羁绊……" oninput="c.story=this.value;save()"></textarea></div>
+<div class=faceBox><button id=avatar onclick="$('upload').click()" title="选择浏览器支持的图片"></button><input hidden type=file id=upload accept="image/*" onchange="loadFace(this.files[0])"><button hidden id=clearFace title="移除头像" onclick="snap();delete c.photo;log('移除头像')">×</button></div></div>
+<nav id=tabs></nav><main><section id=body></section><aside id=roller><details><summary>操作记录 <span id=total></span></summary><div id=historyList></div><button onclick="clearLog()">清空记录</button></details></aside></main><footer><button onclick="undo()">撤销上次操作</button></footer><dialog id=modal></dialog><div id=notice></div>
 <script id="seed" type="application/json"></script><script>
 const seed=JSON.parse(document.getElementById('seed').textContent||'null')
 document.getElementById('seed').textContent=''
