@@ -30,10 +30,9 @@ footer{margin-top:12px}
 #body p{font-size:12px;margin:4px 0}#body h2{font-size:15px;margin:0 0 7px}
 #body label,#body small{font-size:11px}#body input,#body textarea,#body select{font-size:14px;padding:2px 1px}#body button{padding:4px 8px;font-size:12px}
 #body .stats{grid-template-columns:4fr 1fr 1fr;max-width:none;gap:3px;padding:2px 0 0}#body .stats input{width:100%;font-size:16px}#body .stats label{font-size:10px}
-#body .meter{max-width:none;grid-template-columns:30px 1fr 34px 24px 24px;gap:3px;font-size:11px;margin:4px auto}#body .meter button{height:24px;padding:0}#body .meter .box{aspect-ratio:auto;height:24px;min-height:0}#body .meter .box{width:min(100%,24px);height:auto;aspect-ratio:1;justify-self:center}#body .boxes{gap:2px}#body .meter i{font-size:10px}#body .meter span{font-size:11px}
-#body #row-hope .boxes{justify-items:center}
-#body #row-hope .box{border-radius:50%}#body #row-hope .box:first-child{grid-column-start:4}
-#row-hope .box.fill{background:#f2b134;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}
+#body .meter{max-width:none;grid-template-columns:30px 1fr 34px 24px 24px;gap:3px;font-size:11px;margin:4px auto}#body .meter button{height:24px;padding:0}#body .meter .box{width:min(100%,24px);height:auto;aspect-ratio:1;min-height:0;justify-self:center}#body .boxes{gap:2px}#body .meter i{font-size:10px}#body .meter span{font-size:11px}
+#body #row-hope .boxes{justify-items:center}#body #row-hope .box:first-child{grid-column-start:4}
+#body #row-hope .box{border-radius:50%}#row-hope .box.fill{background:#f2b134;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}
 #row-hp .box,#row-stress .box{border:0;background:var(--h) center/contain no-repeat}
 #row-hp .box{--h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 88C18 65 6 47 6 31A22 22 0 0 1 50 20 22 22 0 0 1 94 31C94 47 82 65 50 88Z' fill='none' stroke='%23000' stroke-width='7'/%3E%3C/svg%3E")}#row-stress .box{--h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M25 6 75 6 96 50 75 94 25 94 4 50Z' fill='none' stroke='%23000' stroke-width='7'/%3E%3C/svg%3E")}#row-hp .box.fill{--h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 88C18 65 6 47 6 31A22 22 0 0 1 50 20 22 22 0 0 1 94 31C94 47 82 65 50 88Z' fill='%23c0392b' stroke='%23c0392b' stroke-width='7'/%3E%3C/svg%3E")}#row-stress .box.fill{--h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M25 6 75 6 96 50 75 94 25 94 4 50Z' fill='%232f6fb0' stroke='%232f6fb0' stroke-width='7'/%3E%3C/svg%3E")}#row-hp .box:disabled{--h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 88C18 65 6 47 6 31A22 22 0 0 1 50 20 22 22 0 0 1 94 31C94 47 82 65 50 88Z' fill='none' stroke='%2373756f' stroke-dasharray='12 9' stroke-width='7'/%3E%3C/svg%3E")}#row-stress .box:disabled{--h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M25 6 75 6 96 50 75 94 25 94 4 50Z' fill='none' stroke='%2373756f' stroke-dasharray='12 9' stroke-width='7'/%3E%3C/svg%3E")}
 #body .attributes{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#body .attributes label{padding-bottom:3px}#body .attributes b{font-size:12px;padding:2px 5px}#body .attributes input{width:38px;font-size:17px;margin:3px auto}#body .attributes small,#body .attributes span{font-size:9px;min-height:0}#body .attributes i{height:10px;width:10px;margin-top:3px}
@@ -73,14 +72,14 @@ dialog[open]:has(#booktext)>article>input{position:sticky;top:0;z-index:1;backgr
 @media(max-width:700px){.diceBox{gap:0 6px}}
 </style>
 <header><div class=row><b>DGP</b><small> / DREAM GRAND PRIX</small></div><div class=row><button onclick="files()">角色库 / 导出</button><button onclick="rules()">规则书</button><button class=solid onclick="port()">匕首港 ↗</button></div></header>
-<div class=hero><div class=heroText><small>梦想大奖赛　 /　角色卡</small><input aria-label="角色名" maxlength=45 placeholder="未命名玩家" id=player oninput="c.name=this.value;save()"><div id=level></div></div><div class=intro><div class=lab>角色介绍</div><textarea id=intro maxlength=12000 placeholder="性格、背景、羁绊……" oninput="c.story=this.value;save()"></textarea></div>
+<div class=hero><div class=heroText><small>梦想大奖赛　 /　角色卡</small><input aria-label="角色名" maxlength=45 placeholder="未命名角色" id=player oninput="c.name=this.value;save()"><div id=level></div></div><div class=intro><div class=lab>角色介绍</div><textarea id=intro maxlength=12000 placeholder="性格、背景、羁绊……" oninput="c.story=this.value;save()"></textarea></div>
 <div class=faceBox><button id=avatar onclick="$('upload').click()" title="选择浏览器支持的图片"></button><input hidden type=file id=upload accept="image/*" onchange="loadFace(this.files[0])"><button hidden id=clearFace title="移除头像" onclick="snap();delete c.photo;log('移除头像')">×</button></div></div>
 <nav id=tabs></nav><main><section id=body></section><aside id=roller><details><summary>操作记录 <span id=total></span></summary><div id=historyList></div><button onclick="clearLog()">清空记录</button></details></aside></main><footer><button onclick="undo()">撤销上次操作</button></footer><dialog id=modal></dialog><div id=notice></div>
 <script id="seed" type="application/json"></script><script>
 const seed=JSON.parse(document.getElementById('seed').textContent||'null')
 document.getElementById('seed').textContent=''
 const template='<!doctype html>'+document.documentElement.outerHTML
-const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),sign=x=>x>0?'+'+x:String(x),A=['敏捷','力量','灵巧','本能','风度','知识'],K='agility strength finesse instinct presence knowledge'.split(' '),dots=[[[50,50]],[[30,30],[70,70]],[[30,30],[50,50],[70,70]],[[30,30],[70,30],[30,70],[70,70]],[[30,30],[70,30],[50,50],[30,70],[70,70]],[[30,22],[70,22],[30,50],[70,50],[30,78],[70,78]]],die=i=>'<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="5" fill="none" stroke="currentColor" stroke-width="8"/>'+dots[i].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="currentColor"/>').join('')+'</svg>',diceEffects=['【伤害】造成物理/魔法伤害','【威压】增加目标压力','【优势】赋予目标优势','【劣势】赋予目标劣势','【状态】成功等级≥2时施加一种临时状态','【全能】造成任意效果，含叙事'],fateDefaults=['【伤害】','【威压】','【优势】','【劣势】','【状态】','【全能】'],fresh=()=>({name:'',attrs:Array(6).fill(''),ups:[[],[],[]],level:1,hp:0,stress:0,hope:2,fate:fateDefaults.slice(),logs:[]}),key='dgp-1.0'+(seed?'-'+seed.id:'')
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),sign=x=>x>0?'+'+x:String(x),A=['敏捷','力量','灵巧','本能','风度','知识'],K='agility strength finesse instinct presence knowledge'.split(' '),dots=[[[50,50]],[[30,30],[70,70]],[[30,30],[50,50],[70,70]],[[30,30],[70,30],[30,70],[70,70]],[[30,30],[70,30],[50,50],[30,70],[70,70]],[[30,22],[70,22],[30,50],[70,50],[30,78],[70,78]]],die=i=>'<svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="5" fill="none" stroke="currentColor" stroke-width="8"/>'+dots[i].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="currentColor"/>').join('')+'</svg>',diceEffects=['【伤害】造成物理/魔法伤害','【威压】增加目标压力','【优势】赋予目标优势','【劣势】赋予目标劣势','【状态】成功等级≥2时施加一种临时状态','【全能】造成任意效果，含叙事'],fateDefaults=['【伤害】','【威压】','【优势】','【劣势】','【状态】','【全能】'],bagDefault='一支火把、50 英尺长的绳索、基本补给品。\n一瓶次级治疗药水或一瓶次级耐力药水。',fresh=()=>({name:'',attrs:Array(6).fill(''),ups:[[],[],[]],level:1,hp:0,stress:0,hope:2,fate:fateDefaults.slice(),bag:bagDefault,logs:[]}),key='dgp-1.0'+(seed?'-'+seed.id:'')
 let db={list:[seed?seed.card:fresh()],i:0},tab=0,prev=null,timer
 try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
 let c=db.list[db.i],L,T,H,S,V,M,marked,evC,evV
@@ -186,6 +185,7 @@ function migrate(x){
  if(!Array.isArray(x.fate)||x.fate.length!==6)x.fate=fateDefaults.slice()
  else x.fate=x.fate.map(v=>typeof v==='string'?v.slice(0,80):'')
  if(typeof x.photo!=='string'||!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(x.photo))delete x.photo
+ if(x.bag===undefined)x.bag=bagDefault
 }
 db.list.forEach(migrate)
 function shownAttrs(){let a=[...document.querySelectorAll('.attributes input[aria-label]')].map(e=>e.value.trim().replace('−','-'));return a.length===6&&a.every(v=>v===''||/^[+-]?\d+$/.test(v))?a:null}
@@ -204,7 +204,7 @@ function act(i){
  snap();c.hope-=cost;log(name+' · −'+cost+' 时髦')
 }
 function exportFile(blob,ext){
- let a=document.createElement('a');a.download='DGP-'+String(c.name||'玩家').replace(/[\\/:*?"<>|]/g,'_')+'.'+ext
+ let a=document.createElement('a');a.download='DGP-'+String(c.name||'角色').replace(/[\\/:*?"<>|]/g,'_')+'-Lv.'+L+'.'+ext
  a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
 }
 function htmlCard(){
@@ -212,58 +212,6 @@ function htmlCard(){
  const data=JSON.stringify({id:crypto.randomUUID(),card:c,shown:vals||undefined,}).replaceAll('<','\\u003c')
  const page=template.replace('<script id="seed" type="application/json"></script' + '>',()=>'<script id="seed" type="application/json">'+data+'</script' + '>')
  exportFile(new Blob([page],{type:'text/html;charset=utf-8'}),'html')
-}
-function pdfCard(){
- syncFields()
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),pages=[],ink='#242620',red='#a63425'
- canvas.width=1785;canvas.height=2526;ctx.scale(3,3)
- let y
- function font(size,b=false){ctx.font=(b?'bold ':'')+size+'px "Times New Roman",SimSun,"Songti SC",STSong,serif'}
- function text(t,x,top,size=11,color=ink,b=false){font(size,b);ctx.fillStyle=color;ctx.fillText(String(t),x,top)}
- function line(top){ctx.fillStyle='#b6b4a9';ctx.fillRect(38,top,519,.65)}
- function start(){
- ctx.fillStyle='white';ctx.fillRect(0,0,595,842)
- text('DGP',38,46,23,ink,true);text('DREAM GRAND PRIX    /    梦想大奖赛',102,45,10);text('PLAYER   /   '+String(pages.length+1).padStart(2,'0'),482,45,11,red)
- line(58);line(798);text('DGP     /     核心规则 v1.04',38,818,10);text('LV. '+L+'    /    T'+T,487,818,10);y=83
- }
- function finish(){pages.push(Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.95).split(',')[1]),v=>v.charCodeAt(0)))}
- function room(space){if(y+space>787){finish();start()}}
- function block(label,v){
- room(40);text(label,38,y,11,red,true)
- let rows=[]
- for(let p of String(v||'—').split('\n')){
- let s='',width=0;font(11)
- for(let ch of p){let w=ctx.measureText(ch).width;if(width+w>418){rows.push(s);s='';width=0}width+=w;s+=ch}rows.push(s)}
- for(let r of rows){room(8);text(r,132,y);y+=17}
- line(y-6);y+=12
- }
- start()
- if(c.photo&&$('face')?.naturalWidth){ctx.drawImage($('face'),38,y-10,64,64);y+=72}block('玩家',c.name||'未命名玩家');block('游戏ID',c.user)
- block('等级与位阶','等级 '+L+'　 /　位阶 '+T+'　 /　闪避 '+evVal())
- A.forEach((a,i)=>{let x=38+i*87;ctx.fillStyle=ink;ctx.fillRect(x,y-9,83,20);text(a,x+25,y+5,11,'white');ctx.beginPath();ctx.arc(x+74,y+1,5,0,7);ctx.fillStyle=marked.includes(i)?'#000':'#fff';ctx.fill();if(marked.includes(i)){ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke()}text(c.attrs[i]===''&&!M[i]?'—':sign(M[i]),x+30,y+32,16,ink,true);text('基础 '+(c.attrs[i]===''?'—':sign(c.attrs[i])),x+22,y+48,10)})
- y+=72
- block('资源','时髦 '+c.hope+'/6　　已标记：生命 '+c.hp+'/'+H+'　 压力 '+c.stress+'/'+S)
- block('灵能武器',[c.weapon||'—','黄金命运骰 · 可雕刻 '+T+' 个点数',c.shape].filter(Boolean).join('　 /　'));block('黄金命运骰',c.fate.map((v,i)=>v?(i+1)+' · '+v:'').filter(Boolean).join(String.fromCharCode(10)))
- block('灵能力',[c.power,c.desc].filter(Boolean).join('：'));block('称号',c.title)
- block('Q币',c.coins);block('背包',c.bag);block('角色介绍',c.story)
- block('升级记录',c.ups.map((seg,j)=>seg.length?'位阶 '+(j+2)+'　'+seg.map(x=>x[0]==='@'?A[x[1]]+'、'+A[x[2]]+' +1':x+' +1').join(' / '):'').filter(Boolean).join('\n'))
- finish();exportFile(makePdf(pages),'pdf')
-}
-function makePdf(images){
- let data=[],len=0,pos=[0],enc=new TextEncoder()
- function push(x){let b=typeof x==='string'?enc.encode(x):x;data.push(b);len+=b.length}
- function obj(i,t,bytes){pos[i]=len;push(i+' 0 obj\n'+t);if(bytes){push('\nstream\n');push(bytes);push('\nendstream')}push('\nendobj\n')}
- push('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>')
- obj(2,'<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>')
- images.forEach((b,i)=>{
- let n=3+i*3,cmd='q 595 0 0 842 0 0 cm /Im Do Q'
- obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>')
- obj(n+1,'<< /Type /XObject /Subtype /Image /Width 1785 /Height 2526 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+b.length+' >>',b)
- obj(n+2,'<< /Length '+cmd.length+' >>',cmd)
- })
- let start=len;push('xref\n0 '+pos.length+'\n0000000000 65535 f \n');pos.slice(1).forEach(n=>push(String(n).padStart(10,'0')+' 00000 n \n'))
- push('trailer\n<< /Size '+pos.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n')
- return new Blob(data,{type:'application/pdf'})
 }
 const upLabels=['两项未标记的角色属性 +1，然后标记他们','总生命槽 +1','总压力槽 +1','闪避值 +1'],upBoxes=[3,2,2,2]
 function tree(){
@@ -303,11 +251,11 @@ function pairDone(j){
  snap();c.ups[j].push('@'+a.join(''));levelSync();$('modal').close();log('升级：'+A[a[0]]+'、'+A[a[1]]+' 各 +1')
 }
 function growth(){return '<article>'+head('升级')+'<div>'+tree()+'</div></article>'}
-function files(){pop('角色库',db.list.map((x,i)=>'<button class="wide '+(i==db.i?'on':'')+'" onclick="pick('+i+')">'+esc(x.name||'未命名玩家')+'　 /　Lv. '+x.level+'</button>').join('')+'<hr><div class=row><button onclick="create(fresh())">＋ 新建</button><button onclick="download({dgp:1,card:c},\'DGP\')">导出 JSON</button><button onclick="htmlCard()">导出 HTML</button><button onclick="pdfCard()">导出 PDF</button><button onclick="removeCard()">删除当前角色</button></div><p>HTML 是可编辑的独立角色卡，和 JSON 一样包含当前角色的私人笔记及记录。PDF 仅导出角色资料、装备和成长，不带私人笔记与操作记录。</p><p>导入 DGP 备份（JSON / HTML 独立角色卡，新增角色，不覆盖）</p><input type=file accept=".json,.html" onchange="restore(this.files[0])"><p>自动保存仅限当前浏览器。移动网页、清理缓存前请先导出。</p>')}
+function files(){pop('角色库',db.list.map((x,i)=>'<button class="wide '+(i==db.i?'on':'')+'" onclick="pick('+i+')">'+esc(x.name||'未命名角色')+'　 /　Lv. '+x.level+'</button>').join('')+'<hr><div class=row><button onclick="create(fresh())">＋ 新建</button><button onclick="download({dgp:1,card:c},\'DGP\')">导出 JSON</button><button onclick="htmlCard()">导出 HTML</button><button onclick="removeCard()">删除当前角色</button></div><p>导入 DGP 备份（JSON / HTML 独立角色卡，新增角色，不覆盖）</p><input type=file accept=".json,.html" onchange="restore(this.files[0])"><p>自动保存仅限当前浏览器。移动网页、清理缓存前请先导出。</p>')}
 function pick(i){syncFields();c=db.list[db.i=i];$('intro').value=c.story||'';$('player').value=c.name;prev=null;tab=0;$('modal').close();render()}
 function create(x){db.list.push(x);pick(db.list.length-1)}
 function removeCard(){if(confirm('删除当前角色？此操作不可撤销。')){db.list.splice(db.i,1);if(!db.list.length)db.list.push(fresh());pick(0)}}
-function download(x,p){syncFields();if(typeof x==='function')x=x();let a=document.createElement('a');a.download=p+'-'+(c.name||'玩家')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function download(x,p){syncFields();if(typeof x==='function')x=x();let a=document.createElement('a');a.download=p+'-'+(c.name||'角色')+'-Lv.'+L+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function backupCard(text){
  let t=text.trim(),o
  try{if(t[0]==='<'){let m=t.match(/<script[^>]*id=["']?seed["']?[^>]*>([\s\S]*?)<\/script>/i);o=m?JSON.parse(m[1].trim()||'null'):null}
@@ -318,7 +266,7 @@ function backupCard(text){
 }
 async function restore(f){try{let x=backupCard(await f.text()),ok=(n,m)=>Number.isInteger(n)&&n>=0&&n<=m;if(!x||typeof x.name!='string'||!Array.isArray(x.attrs)||x.attrs.length!==6||x.attrs.some(v=>v!==''&&!Number.isSafeInteger(v))||!Array.isArray(x.ups)||x.ups.length!==3||x.ups.some(u=>!Array.isArray(u)||u.length>20||u.some(v=>typeof v!='string'||!/^(@[0-5]{2}|生命|压力|闪避)$/.test(v)))||!Number.isSafeInteger(x.level)||x.level<1||x.level>10||!['hp','stress','hope'].every(k=>ok(x[k],12))||!Array.isArray(x.logs))throw Error();migrate(x);create(x)}catch{alert('请使用 DGP 导出的 JSON 备份或 HTML 独立角色卡。')}}
 function sheet(){let boxes=(n,m)=>Array.from({length:n},(_,i)=>i<m),stats={evasion:String(evVal()),hpMax:H,stressMax:S,armorMax:0,armorBoxes:Array(12).fill(false),armorValue:''}
-return {ruleSetId:'daggerheart',name:c.name.trim(),profession:c.title?.split('\n')[0]||'DGP 玩家',community:'',level:String(L),proficiency:1,hope:c.hope,hopeMax:6,gold:Array(20).fill(false),experience:Array(5).fill(''),experienceValues:Array(5).fill(''),inventory:Array(5).fill(''),cards:[],hp:boxes(H,c.hp),stress:boxes(S,c.stress),primaryWeaponName:c.weapon||'灵能武器',primaryWeaponDamage:'',primaryWeaponFeature:[c.shape,c.power,c.desc,c.fate.map((v,i)=>v?'点数'+(i+1)+':'+v:'').filter(Boolean).join(' / ')].filter(Boolean).join(' · '),...stats,...Object.fromEntries(K.map((k,i)=>[k,{value:c.attrs[i]===''&&!M[i]?'':sign(M[i]),checked:marked.includes(i),spellcasting:false}])),spellcastTrait:null,pageVisibility:{rangerCompanion:false,armorTemplate:false,adventureNotes:false,beastForms:false,martialStances:false}}}
+return {ruleSetId:'daggerheart',name:c.name.trim(),profession:c.title?.split('\n')[0]||'DGP 角色',community:'',level:String(L),proficiency:1,hope:c.hope,hopeMax:6,gold:Array(20).fill(false),experience:Array(5).fill(''),experienceValues:Array(5).fill(''),inventory:Array(5).fill(''),cards:[],hp:boxes(H,c.hp),stress:boxes(S,c.stress),primaryWeaponName:c.weapon||'灵能武器',primaryWeaponDamage:'',primaryWeaponFeature:[c.shape,c.power,c.desc,c.fate.map((v,i)=>v?'点数'+(i+1)+':'+v:'').filter(Boolean).join(' / ')].filter(Boolean).join(' · '),...stats,...Object.fromEntries(K.map((k,i)=>[k,{value:c.attrs[i]===''&&!M[i]?'':sign(M[i]),checked:marked.includes(i),spellcasting:false}])),spellcastTrait:null,pageVisibility:{rangerCompanion:false,armorTemplate:false,adventureNotes:false,beastForms:false,martialStances:false}}}
 function port(){pop('匕首港',`<h3>本地版 · 经车卡器投递</h3><p>① 填写角色名后下载兼容卡。② 在 <a target=_blank rel=noopener href="https://dhsheet.top/">匕首心车卡器 ↗</a> 备份原卡，新建空白角色后导入。③ 核对闪避值与资源，选择「发送到匕首港」，输入房间码。</p><button class=solid onclick="if(c.name.trim())download(sheet,'DH');else alert('请先填写角色名')">下载匕首心兼容卡</button>　<a href="https://screenol.pages.dev/" target=_blank rel=noopener>打开匕首港 ↗</a>`)}
 function rules(){pop('DGP 核心规则书 v1.04','<input placeholder="查找规则关键词" oninput="filterBook(this.value)"><pre id=booktext></pre>');filterBook('')}
 function filterBook(q){$('booktext').textContent=q?book.split('\n').filter(l=>l.includes(q)).join('\n\n')||'未找到相关条目':book}
